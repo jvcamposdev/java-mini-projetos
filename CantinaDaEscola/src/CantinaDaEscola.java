@@ -6,7 +6,8 @@ public class CantinaDaEscola {
         System.out.println("====Menu da cantina====" + System.lineSeparator() +
                 "1 - salgado - preco: R$ 6 " + System.lineSeparator() +
                 "2 - suco - preco: R$ 4 " + System.lineSeparator() +
-                "3 - bolo - preco: R$ 8 ");
+                "3 - bolo - preco: R$ 8 " + System.lineSeparator() +
+                "4 voltar ao menu ");
 
     }
     static void menuDoSistema() {
@@ -23,8 +24,10 @@ public class CantinaDaEscola {
         byte opcaoDaCantina = 0;
         String itemEscolhido = "";
         double precoDoitem = 0;
-        int quantidadeDoItem;
+        int quantidadeDoItem = 0;
         double precoTotal = 0;
+        int numeroDeVendas = 0;
+        double somaDaQuantidadeVezesPrecoDoitem = 0;
 
 
 
@@ -35,72 +38,97 @@ public class CantinaDaEscola {
             opcaoDoMenu = sc.nextByte();
 
 
-            if (opcaoDoMenu == 1) {
 
 
-                menuDaCantina();
-                opcaoDaCantina = sc.nextByte();
+                if (opcaoDoMenu == 1) {
 
-                switch (opcaoDaCantina) {
 
-                    case 1 -> {
-                        itemEscolhido = "salgado";
-                        precoDoitem = 6.0;
+                    menuDaCantina();
+                    opcaoDaCantina = sc.nextByte();
+
+
+                    switch (opcaoDaCantina) {
+
+
+                        case 1 -> {
+                            itemEscolhido = "salgado";
+                            precoDoitem = 6.0;
+
+                        }
+
+                        case 2 -> {
+                            itemEscolhido = "suco";
+                            precoDoitem = 4.0;
+
+                        }
+
+                        case 3 -> {
+                            itemEscolhido = "bolo ";
+                            precoDoitem = 8.0;
+
+                        }
+
+
+                        default -> {
+
+                            System.out.println(" opcao invalida ");
+                        }
+
 
                     }
 
-                    case 2 -> {
-                        itemEscolhido = "suco";
-                        precoDoitem = 4.0;
+
+                    if (precoDoitem > 0) {
+                        System.out.println(" item escolhido: " + itemEscolhido);
+                        System.out.println(" preco do item: " + precoDoitem);
+
+                        System.out.println(" quantidade: ");
+                        quantidadeDoItem = sc.nextInt();
+
+                        if (quantidadeDoItem <= 0) {
+                            System.out.println(" quantidade invalida ");
+
+                        } else {
+                            somaDaQuantidadeVezesPrecoDoitem = quantidadeDoItem * precoDoitem;
+                            precoTotal = precoTotal + somaDaQuantidadeVezesPrecoDoitem;
+                            numeroDeVendas++;
+
+                            System.out.println(" voce escolheu: " + itemEscolhido);
+                            System.out.println(" preco do produto: " + precoDoitem + " Reais ");
+                            System.out.println(" quantidade do item escolhido: " + quantidadeDoItem);
+                            System.out.println(" preco total dos items: " + precoTotal + " Reais ");
+                            System.out.println ("numero de vendas " + numeroDeVendas);
+
+                        }
 
                     }
 
-                    case 3 -> {
-                        itemEscolhido = "bolo ";
-                        precoDoitem = 8.0;
-
-                    }
 
 
-                    default -> {
-
-                        System.out.println(" opcao invalida ");
-                    }
-
-                }
 
 
-                if (precoDoitem > 0) {
-                    System.out.println(" item escolhido: " + itemEscolhido);
-                    System.out.println(" preco do item: " + precoDoitem);
-
-                    System.out.println(" quantidade: ");
-                    quantidadeDoItem = sc.nextInt();
-
-                    if (quantidadeDoItem <= 0) {
-                        System.out.println(" quantidade invalida ");
-
-                    } else {
-                        precoTotal = quantidadeDoItem * precoDoitem;
-
-                        System.out.println(" voce escolheu: " + itemEscolhido);
-                        System.out.println(" preco do produto: " + precoDoitem + " Reais ");
-                        System.out.println(" quantidade do item escolhido: " + quantidadeDoItem);
-                        System.out.println(" preco final: " + precoTotal + " Reais ");
-
-                    }
-                }
             }
 
-            else if ( opcaoDoMenu == 2) {
-                System.out.println (" saindo...");
+
+            else if (opcaoDoMenu == 3) {
+                System.out.println(" saindo...");
             }
+            else if (opcaoDoMenu == 2) {
+                System.out.println ("===relatorio do sistema===");
+
+                    System.out.println(" voce escolheu: " + itemEscolhido);
+                    System.out.println(" preco do produto: " + precoDoitem + " Reais ");
+                    System.out.println(" quantidade do item escolhido: " + quantidadeDoItem);
+                    System.out.println(" preco final: " + precoTotal + " Reais ");
+                }
+
             else {
                 System.out.println(" opcao invalida");
             }
+        }
 
 
         }
 
     }
-}
+
