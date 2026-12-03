@@ -13,7 +13,7 @@ public class CantinaDaEscola {
 
         System.out.println ("====menu do refeitorio da escola==== " + System.lineSeparator() +
                 "1- escolha dos items da cantina " + System.lineSeparator()+
-                "2- opcoes futuras ");
+                "2- sair ");
     }
 
 
@@ -28,7 +28,8 @@ public class CantinaDaEscola {
 
 
 
-        while (opcaoDoMenu != 4) {
+        while (opcaoDoMenu != 2) {
+
 
             menuDoSistema();
             opcaoDoMenu = sc.nextByte();
@@ -89,6 +90,13 @@ public class CantinaDaEscola {
 
                     }
                 }
+            }
+
+            else if ( opcaoDoMenu == 2) {
+                System.out.println (" saindo...");
+            }
+            else {
+                System.out.println(" opcao invalida");
             }
 
 
