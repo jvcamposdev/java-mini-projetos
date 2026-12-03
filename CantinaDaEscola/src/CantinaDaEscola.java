@@ -14,7 +14,8 @@ public class CantinaDaEscola {
 
         System.out.println ("====menu do refeitorio da escola==== " + System.lineSeparator() +
                 "1- escolha dos items da cantina " + System.lineSeparator()+
-                "2- sair ");
+                "2- relatorio do sistema " + System.lineSeparator() +
+                "3- sair " );
     }
 
 
@@ -31,7 +32,7 @@ public class CantinaDaEscola {
 
 
 
-        while (opcaoDoMenu != 2) {
+        while (opcaoDoMenu != 3) {
 
 
             menuDoSistema();
@@ -97,7 +98,7 @@ public class CantinaDaEscola {
                             System.out.println(" preco do produto: " + precoDoitem + " Reais ");
                             System.out.println(" quantidade do item escolhido: " + quantidadeDoItem);
                             System.out.println(" preco total dos items: " + precoTotal + " Reais ");
-                            System.out.println ("numero de vendas " + numeroDeVendas);
+
 
                         }
 
@@ -116,10 +117,11 @@ public class CantinaDaEscola {
             else if (opcaoDoMenu == 2) {
                 System.out.println ("===relatorio do sistema===");
 
-                    System.out.println(" voce escolheu: " + itemEscolhido);
-                    System.out.println(" preco do produto: " + precoDoitem + " Reais ");
-                    System.out.println(" quantidade do item escolhido: " + quantidadeDoItem);
-                    System.out.println(" preco final: " + precoTotal + " Reais ");
+                    System.out.println(" voce escolheu por ultimo: " + itemEscolhido);
+                    System.out.println(" preco do produto atual: " + precoDoitem + " Reais ");
+                    System.out.println(" quantidade do item escolhido atualmente: " + quantidadeDoItem);
+                    System.out.println(" preco total dos items: " + precoTotal + " Reais ");
+                    System.out.println(" numero de vendas totais: " + numeroDeVendas);
                 }
 
             else {
