@@ -6,8 +6,7 @@ public class CantinaDaEscola {
         System.out.println("====Menu da cantina====" + System.lineSeparator() +
                 "1 - salgado - preco: R$ 6 " + System.lineSeparator() +
                 "2 - suco - preco: R$ 4 " + System.lineSeparator() +
-                "3 - bolo - preco: R$ 8 " + System.lineSeparator() +
-                "4 voltar ao menu ");
+                "3 - bolo - preco: R$ 8 " );
 
     }
     static void menuDoSistema() {
@@ -42,6 +41,9 @@ public class CantinaDaEscola {
 
 
                 if (opcaoDoMenu == 1) {
+
+                    precoDoitem = 0;
+                    itemEscolhido = "";
 
 
                     menuDaCantina();
@@ -80,11 +82,12 @@ public class CantinaDaEscola {
 
 
                     if (precoDoitem > 0) {
-                        System.out.println(" item escolhido: " + itemEscolhido);
-                        System.out.println(" preco do item: " + precoDoitem);
+
 
                         System.out.println(" quantidade: ");
                         quantidadeDoItem = sc.nextInt();
+
+
 
                         if (quantidadeDoItem <= 0) {
                             System.out.println(" quantidade invalida ");
@@ -93,6 +96,10 @@ public class CantinaDaEscola {
                             somaDaQuantidadeVezesPrecoDoitem = quantidadeDoItem * precoDoitem;
                             precoTotal = precoTotal + somaDaQuantidadeVezesPrecoDoitem;
                             numeroDeVendas++;
+
+                            System.out.println(" item escolhido: " + itemEscolhido);
+                            System.out.println(" preco do item: " + precoDoitem);
+
 
                             System.out.println(" voce escolheu: " + itemEscolhido);
                             System.out.println(" preco do produto: " + precoDoitem + " Reais ");
