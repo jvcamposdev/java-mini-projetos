@@ -28,6 +28,9 @@ public class CantinaDaEscola {
         double precoTotal = 0;
         int numeroDeVendas = 0;
         double somaDaQuantidadeVezesPrecoDoitem = 0;
+        int numeroDeVendasSalgados = 0;
+        int numeroDeVendasSuco = 0;
+        int numeroDeVendasBolo = 0;
 
 
 
@@ -66,7 +69,7 @@ public class CantinaDaEscola {
                         }
 
                         case 3 -> {
-                            itemEscolhido = "bolo ";
+                            itemEscolhido = "bolo";
                             precoDoitem = 8.0;
 
                         }
@@ -97,13 +100,24 @@ public class CantinaDaEscola {
                             precoTotal = precoTotal + somaDaQuantidadeVezesPrecoDoitem;
                             numeroDeVendas++;
 
-                            System.out.println(" item escolhido: " + itemEscolhido);
-                            System.out.println(" preco do item: " + precoDoitem);
+
+                            if (itemEscolhido.equals ("salgado")) {
+                                numeroDeVendasSalgados = quantidadeDoItem + numeroDeVendasSalgados;
+                            }
+                            else if (itemEscolhido.equals("suco")) {
+                                numeroDeVendasSuco = quantidadeDoItem + numeroDeVendasSuco;
+                            }
+                            else if (itemEscolhido.equals("bolo")) {
+                                numeroDeVendasBolo = quantidadeDoItem + numeroDeVendasBolo;
+                            }
+
+
 
 
                             System.out.println(" voce escolheu: " + itemEscolhido);
                             System.out.println(" preco do produto: " + precoDoitem + " Reais ");
                             System.out.println(" quantidade do item escolhido: " + quantidadeDoItem);
+                            System.out.println ("preco atual: " + somaDaQuantidadeVezesPrecoDoitem);
                             System.out.println(" preco total dos items: " + precoTotal + " Reais ");
 
 
@@ -128,8 +142,15 @@ public class CantinaDaEscola {
                     System.out.println(" preco do produto atual: " + precoDoitem + " Reais ");
                     System.out.println(" quantidade do item escolhido atualmente: " + quantidadeDoItem);
                     System.out.println(" preco total dos items: " + precoTotal + " Reais ");
+                    System.out.println ("");
+                    System.out.println (" ===relatorio de vendas=== ");
                     System.out.println(" numero de vendas totais: " + numeroDeVendas);
+                    System.out.println (" numero de vendas do salgado " + numeroDeVendasSalgados);
+                    System.out.println (" numero de vendas do suco " + numeroDeVendasSuco);
+                    System.out.println (" numero de vendas do bolo " + numeroDeVendasBolo);
                 }
+
+
 
             else {
                 System.out.println(" opcao invalida");
