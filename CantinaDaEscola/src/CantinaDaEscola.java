@@ -118,7 +118,7 @@ public class CantinaDaEscola {
                             System.out.println(" preco do produto: " + precoDoitem + " Reais ");
                             System.out.println(" quantidade do item escolhido: " + quantidadeDoItem);
                             System.out.println ("preco atual: " + somaDaQuantidadeVezesPrecoDoitem);
-                            System.out.println(" preco total dos items: " + precoTotal + " Reais ");
+                            System.out.println("preco total dos items: " + precoTotal + " Reais ");
 
 
                         }
