@@ -27,7 +27,8 @@ public class CantinaDaEscola {
         double precoDoitem = 0;
         int quantidadeDoItem = 0;
         double precoTotal = 0;
-        int numeroDeVendas = 0;
+        double totalDoDia = 0;
+        int numeroDePedidos = 0;
         double somaDaQuantidadeVezesPrecoDoitem = 0;
         int numeroDeVendasSalgados = 0;
         int numeroDeVendasSuco = 0;
@@ -35,6 +36,7 @@ public class CantinaDaEscola {
         int maiorNumeroDevenda = 0;
         String carteirinha;
         double descontoDaOferta = 0.00;
+
 
 
 
@@ -99,7 +101,7 @@ public class CantinaDaEscola {
                     } else {
                         somaDaQuantidadeVezesPrecoDoitem = quantidadeDoItem * precoDoitem;
                         precoTotal = precoTotal + somaDaQuantidadeVezesPrecoDoitem;
-                        numeroDeVendas++;
+                        numeroDePedidos++;
 
 
                         if (itemEscolhido.equals("salgado")) {
@@ -126,7 +128,7 @@ public class CantinaDaEscola {
                 }
 
 
-            } else if (opcaoDoMenu == 3) {
+            } else if (opcaoDoMenu == 4) {
                 System.out.println(" saindo...");
             } else if (opcaoDoMenu == 2) {
                 System.out.println("===relatorio do sistema===");
@@ -137,35 +139,46 @@ public class CantinaDaEscola {
                 System.out.println(" preco total dos items: " + precoTotal + " Reais ");
                 System.out.println("");
                 System.out.println(" ===relatorio de vendas=== ");
-                System.out.println(" numero de vendas totais: " + numeroDeVendas);
+                System.out.println(" numero de pedidos totais: " + numeroDePedidos);
                 System.out.println(" numero de vendas do salgado " + numeroDeVendasSalgados);
                 System.out.println(" numero de vendas do suco " + numeroDeVendasSuco);
                 System.out.println(" numero de vendas do bolo " + numeroDeVendasBolo);
-            } else if (opcaoDoMenu == 4) {
 
-                System.out.println("===fechamneto de pedido===");
-                System.out.println(" ");
-                System.out.println(" o total do pedido ficou: " + precoTotal );
-                System.out.println("estamos com uma oferta para receber 10% de desconto" + System.lineSeparator() +
-                        "se o senhor tiver a carteirinha da escola e o pedido for maior ou igual a 50 reais você está apto para a oferta");
-                System.out.println (" ");
-                System.out.println("o senhor possui a carteirinha escolar ? ");
-                System.out.println (" ");
-                System.out.println ("sim ou não");
-                sc.nextLine();
-                carteirinha = sc.nextLine();
+            } else if (opcaoDoMenu == 3) {
 
-                if (carteirinha.equals("sim") && precoTotal >= 50.0) {
+                if (numeroDePedidos > 0) {
 
-                    descontoDaOferta = precoTotal * 0.10;
 
-                    precoTotal = precoTotal - descontoDaOferta;
+                    System.out.println("===fechamneto de pedido===");
+                    System.out.println(" ");
+                    System.out.println(" o total do pedido ficou: " + precoTotal + " Reais ");
+                    System.out.println(" ");
+                    System.out.println("!!estamos com uma oferta para receber 10% de desconto" + System.lineSeparator() +
+                            "se o senhor tiver a carteirinha da escola e o pedido for maior ou igual a 50 reais você está apto para a oferta!!");
+                    System.out.println(" ");
+                    System.out.println("o senhor possui a carteirinha escolar ? ");
+                    System.out.println(" ");
+                    System.out.println("sim ou não");
+                    sc.nextLine();
+                    carteirinha = sc.nextLine();
 
-                    System.out.println (" o total do pedido com desconto ficou: " + precoTotal + "Reais");
+                    if (carteirinha.equals("sim") && precoTotal >= 50.0) {
+
+                        descontoDaOferta = precoTotal * 0.10;
+
+                        precoTotal = precoTotal - descontoDaOferta;
+
+                        System.out.println(" o total do pedido com desconto ficou: " + precoTotal + "Reais");
+                    } else {
+                        System.out.println(" você não atendeu os requesitos do desconto :(  ");
+                        System.out.println ("o total do eu pedido ficou " + precoTotal);
+                    }
+                    totalDoDia = totalDoDia + precoTotal;
+                    precoTotal = 0;
                 }
-
-                    else {
-                        System.out.println (" você não atendeu os requesitos :( ");
+                else {
+                    System.out.println ("falta registrar o pedido :( " + System.lineSeparator()+
+                            " volte para o menu e faça o seu pedido antes de fechar a conta!!");
                 }
 
 
