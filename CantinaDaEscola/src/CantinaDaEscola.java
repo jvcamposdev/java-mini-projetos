@@ -136,7 +136,7 @@ public class CantinaDaEscola {
                 System.out.println(" voce escolheu por ultimo: " + itemEscolhido);
                 System.out.println(" preco do produto atual: " + precoDoitem + " Reais ");
                 System.out.println(" quantidade do item escolhido atualmente: " + quantidadeDoItem);
-                System.out.println(" preco total dos items: " + precoTotal + " Reais ");
+                System.out.println("  total recebido no dia: " + totalDoDia + " Reais ");
                 System.out.println("");
                 System.out.println(" ===relatorio de vendas=== ");
                 System.out.println(" numero de pedidos totais: " + numeroDePedidos);
@@ -146,7 +146,7 @@ public class CantinaDaEscola {
 
             } else if (opcaoDoMenu == 3) {
 
-                if (numeroDePedidos > 0) {
+                if (precoTotal > 0) {
 
 
                     System.out.println("===fechamneto de pedido===");
