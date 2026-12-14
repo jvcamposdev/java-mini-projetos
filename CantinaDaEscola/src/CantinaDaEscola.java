@@ -34,6 +34,7 @@ public class CantinaDaEscola {
         int numeroDeVendasSuco = 0;
         int numeroDeVendasBolo = 0;
         int maiorNumeroDevenda = 0;
+        int itemMaisVendidoNoDia = 0;
         String carteirinha;
         double descontoDaOferta = 0.00;
 
@@ -123,6 +124,17 @@ public class CantinaDaEscola {
                         System.out.println("preco total dos items: " + precoTotal + " Reais ");
 
 
+                        if (numeroDeVendasBolo > numeroDeVendasSalgados) {
+                            itemMaisVendidoNoDia = numeroDeVendasBolo;
+                        }
+                        else if (numeroDeVendasSalgados > numeroDeVendasSuco) {
+                            itemMaisVendidoNoDia = numeroDeVendasSalgados;
+                        }
+                        else {
+                            itemMaisVendidoNoDia = numeroDeVendasSuco;
+                        }
+
+
                     }
 
                 }
@@ -143,13 +155,14 @@ public class CantinaDaEscola {
                 System.out.println(" numero de vendas do salgado " + numeroDeVendasSalgados);
                 System.out.println(" numero de vendas do suco " + numeroDeVendasSuco);
                 System.out.println(" numero de vendas do bolo " + numeroDeVendasBolo);
+                System.out.println (" item mais vendido no dia: " + itemMaisVendidoNoDia);
 
             } else if (opcaoDoMenu == 3) {
 
                 if (precoTotal > 0) {
 
 
-                    System.out.println("===fechamneto de pedido===");
+                    System.out.println("===fechamento de pedido===");
                     System.out.println(" ");
                     System.out.println(" o total do pedido ficou: " + precoTotal + " Reais ");
                     System.out.println(" ");
@@ -171,7 +184,7 @@ public class CantinaDaEscola {
                         System.out.println(" o total do pedido com desconto ficou: " + precoTotal + "Reais");
                     } else {
                         System.out.println(" você não atendeu os requesitos do desconto :(  ");
-                        System.out.println ("o total do eu pedido ficou " + precoTotal);
+                        System.out.println ("o total do pedido ficou " + precoTotal);
                     }
                     totalDoDia = totalDoDia + precoTotal;
                     precoTotal = 0;
