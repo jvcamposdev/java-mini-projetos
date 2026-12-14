@@ -34,7 +34,6 @@ public class CantinaDaEscola {
         int numeroDeVendasSuco = 0;
         int numeroDeVendasBolo = 0;
         int maiorNumeroDevenda = 0;
-        int itemMaisVendidoNoDia = 0;
         String carteirinha;
         double descontoDaOferta = 0.00;
 
@@ -124,16 +123,6 @@ public class CantinaDaEscola {
                         System.out.println("preco total dos items: " + precoTotal + " Reais ");
 
 
-                        if (numeroDeVendasBolo > numeroDeVendasSalgados) {
-                            itemMaisVendidoNoDia = numeroDeVendasBolo;
-                        }
-                        else if (numeroDeVendasSalgados > numeroDeVendasSuco) {
-                            itemMaisVendidoNoDia = numeroDeVendasSalgados;
-                        }
-                        else {
-                            itemMaisVendidoNoDia = numeroDeVendasSuco;
-                        }
-
 
                     }
 
@@ -143,6 +132,17 @@ public class CantinaDaEscola {
             } else if (opcaoDoMenu == 4) {
                 System.out.println(" saindo...");
             } else if (opcaoDoMenu == 2) {
+
+                String itemMaisVendido = "salgado";
+                int quantidadeDoMaisVendido = numeroDeVendasSalgados;
+
+                if (numeroDeVendasSuco > quantidadeDoMaisVendido) {
+                    itemMaisVendido = "suco";
+                }
+                if (numeroDeVendasBolo > quantidadeDoMaisVendido) {
+                    itemMaisVendido = "bolo";
+                }
+
                 System.out.println("===relatorio do sistema===");
 
                 System.out.println(" voce escolheu por ultimo: " + itemEscolhido);
@@ -155,7 +155,7 @@ public class CantinaDaEscola {
                 System.out.println(" numero de vendas do salgado " + numeroDeVendasSalgados);
                 System.out.println(" numero de vendas do suco " + numeroDeVendasSuco);
                 System.out.println(" numero de vendas do bolo " + numeroDeVendasBolo);
-                System.out.println (" item mais vendido no dia: " + itemMaisVendidoNoDia);
+                System.out.println (" item mais vendido no dia: " + itemMaisVendido);
 
             } else if (opcaoDoMenu == 3) {
 
