@@ -96,17 +96,24 @@ public class CantinaDaEscola {
                     }
                 }
 
-            } else if (opcaoDoMenu == 4) {
+            }
+            else if (opcaoDoMenu == 4) {
                 System.out.println(" saindo...");
-            } else if (opcaoDoMenu == 2) {
+            }
+            else if (opcaoDoMenu == 2) {
                 String itemMaisVendido = "salgado";
                 int quantidadeDoMaisVendido = numeroDeVendasSalgados;
 
                 if (numeroDeVendasSuco > quantidadeDoMaisVendido) {
                     itemMaisVendido = "suco";
+                    quantidadeDoMaisVendido = numeroDeVendasSuco;
                 }
                 if (numeroDeVendasBolo > quantidadeDoMaisVendido) {
                     itemMaisVendido = "bolo";
+                    quantidadeDoMaisVendido = numeroDeVendasBolo;
+                }
+                else if (quantidadeDoMaisVendido == 0) {
+                    itemMaisVendido = "0";
                 }
                 System.out.println("===relatorio do sistema===");
                 System.out.println("");
@@ -121,7 +128,8 @@ public class CantinaDaEscola {
                 System.out.println(" numero de vendas do suco " + numeroDeVendasSuco);
                 System.out.println(" numero de vendas do bolo " + numeroDeVendasBolo);
                 System.out.println(" item mais vendido no dia: " + itemMaisVendido);
-            } else if (opcaoDoMenu == 3) {
+            }
+            else if (opcaoDoMenu == 3) {
 
                 if (precoTotal > 0) {
                     System.out.println("===fechamento de pedido===");
@@ -147,7 +155,8 @@ public class CantinaDaEscola {
                     }
                     totalDoDia = totalDoDia + precoTotal;
                     precoTotal = 0;
-                } else {
+                }
+                else {
                     System.out.println("falta registrar o pedido :( " + System.lineSeparator() +
                             " volte para o menu e faça o seu pedido antes de fechar a conta!!");
                 }
