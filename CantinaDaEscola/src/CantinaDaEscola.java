@@ -114,8 +114,8 @@ public class CantinaDaEscola {
                     itemMaisVendido = "bolo";
                     quantidadeDoMaisVendido = numeroDeVendasBolo;
                 }
-                else if (quantidadeDoMaisVendido == 0) {
-                    itemMaisVendido = "0";
+                if (quantidadeDoMaisVendido == 0) {
+                    itemMaisVendido = "sem vendas";
                 }
                 System.out.println("===relatorio do sistema===");
                 System.out.println("");
