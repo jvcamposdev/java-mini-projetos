@@ -31,7 +31,6 @@ public class CantinaDaEscola {
         int numeroDeVendasSalgados = 0;
         int numeroDeVendasSuco = 0;
         int numeroDeVendasBolo = 0;
-        int maiorNumeroDevenda = 0;
         String carteirinha;
         double descontoDaOferta = 0.00;
 
@@ -76,16 +75,19 @@ public class CantinaDaEscola {
 
                     if (quantidadeDoItem <= 0) {
                         System.out.println(" quantidade invalida ");
-                    } else {
+                    }
+                    else {
                         somaDaQuantidadeVezesPrecoDoitem = quantidadeDoItem * precoDoitem;
                         precoTotal = precoTotal + somaDaQuantidadeVezesPrecoDoitem;
                         numeroDePedidos++;
 
                         if (itemEscolhido.equals("salgado")) {
                             numeroDeVendasSalgados = quantidadeDoItem + numeroDeVendasSalgados;
-                        } else if (itemEscolhido.equals("suco")) {
+                        }
+                        else if (itemEscolhido.equals("suco")) {
                             numeroDeVendasSuco = quantidadeDoItem + numeroDeVendasSuco;
-                        } else if (itemEscolhido.equals("bolo")) {
+                        }
+                        else if (itemEscolhido.equals("bolo")) {
                             numeroDeVendasBolo = quantidadeDoItem + numeroDeVendasBolo;
                         }
                         System.out.println(" voce escolheu: " + itemEscolhido);
@@ -149,7 +151,8 @@ public class CantinaDaEscola {
                         descontoDaOferta = precoTotal * 0.10;
                         precoTotal = precoTotal - descontoDaOferta;
                         System.out.println(" o total do pedido com desconto ficou: " + precoTotal + "Reais");
-                    } else {
+                    }
+                    else {
                         System.out.println(" você não atendeu os requesitos do desconto :(  ");
                         System.out.println("o total do pedido ficou " + precoTotal);
                     }
